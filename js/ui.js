@@ -1,4 +1,4 @@
-
+import { agregarAlCarrito } from "./carrito";
 
 export const mostrarProductos = (data,contenedor)=>{
     
@@ -15,8 +15,17 @@ export const mostrarProductos = (data,contenedor)=>{
                 <p class="rate">Rate: <span class="strong">${data.rating.rate}</span></p>
                 <p class="count">Count: <span class="strong">${data.rating.count}</span></p>
             </div>
-            
+                <button class="btnAddCart" type="button">Agregar al carrito</button>
         </div>
     `;
+    const btn = producto.querySelector(".btnAddCart");
+    btn.add("click", ()=>{
+        agregarAlCarrito({
+            id: data.id,
+            title: data.title,
+            price: data.price,
+            image: data.image,
+        })
+    })
     contenedor.appendChild(producto);
 }
