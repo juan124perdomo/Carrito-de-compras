@@ -1,4 +1,4 @@
-import { agregarAlCarrito } from "./carrito";
+import { agregarAlCarrito } from "./carrito.js";
 
 export const mostrarProductos = (data,contenedor)=>{
     
@@ -19,7 +19,7 @@ export const mostrarProductos = (data,contenedor)=>{
         </div>
     `;
     const btn = producto.querySelector(".btnAddCart");
-    btn.add("click", ()=>{
+    btn.addEventListener("click", () => {
         agregarAlCarrito({
             id: data.id,
             title: data.title,
